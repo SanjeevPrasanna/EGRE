@@ -72,16 +72,6 @@ flowchart TB
 | **corpus** *(offline)* | Synthetic program generator, build matrix, truth oracle. |
 | **evaluation** *(offline)* | Metrics, gold-label tooling. Never imported by runtime code (checked by a dedicated test). |
 
-### Invariants
-
-| | |
-|---|---|
-| I1 | The agent cannot write the ledger; an unknown evidence handle fails closed. |
-| I2 | No LLM decides a contract result, an experiment verdict, or a truth value. |
-| I3 | A harness failure is always `inconclusive`, never `refuted`. |
-| I4 | The report is rendered only from the claim registry. |
-| I5 | Runtime packages never import corpus-generation or evaluation code. |
-| I6 | Support (evidence-based) and truth (oracle-based) are computed independently. |
 
 ## Repository layout
 
