@@ -210,22 +210,6 @@ requires.
 ./scripts/verify.sh --full     # adds toolchain-marked tests (builds and runs real binaries)
 ```
 
-## Prototype limitations
-
-- The corpus contains seven benign, synthetic programs compiled for native macOS arm64 at
-  `-O0`; it is not representative of production reverse-engineering workloads.
-- Only one typed claim is evaluated: "the function at address A implements hash primitive P,"
-  where P is CRC-32, FNV-1a, Adler-32, djb2, or `other`.
-- Experiments execute the program natively under a no-network wrapper. This is function-level
-  behavioral evidence, not instruction-level emulation.
-- The demonstrated scripted policies (P1–P3) are deterministic; the one real-model pilot above
-  used a local 4B-parameter model, not a frontier model, and is a small pilot, not a general
-  claim about LLM reverse-engineering capability.
-- Support is intentionally syntactic (a signature constant anywhere in cited disassembly, or
-  2+ matching runs): a signature constant in dead code can support a false claim, and an
-  obfuscated implementation can lose evidence coverage even when its claim is true
-  (`support_gap`).
-
 ## Documentation
 
 | Doc | Covers |
